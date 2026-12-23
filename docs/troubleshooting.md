@@ -19,6 +19,8 @@ When I added an empty file named like a model, the 10 failed checks passed. This
 
 [Install log from 19 December](evidence/01-install-log-19-dec.txt) (the failures are at the end)
 
+[Second setup log, 19 December](evidence/02-second-setup-log-19-dec.txt) (all 239 checks pass on line 42)
+
 ![The error: no model is loaded](evidence/01_no_model.png)
 
 ![Result: 10 failed, 229 passed](evidence/02_no_model.png)
@@ -34,13 +36,20 @@ When I added an empty file named like a model, the 10 failed checks passed. This
 I ran the setup again after downloading the model and all 239 checks passed. When Fortis tried to start, a window came up with this title: Fortis Server Failed to Start, which contained the message: Health check failed after retries.
 
 **Why it happened:**
+The first time Fortis started, it was downloading a search model which was 133 MB. It could not respond until the download was done. But Fortis only waits for about 10 seconds, hence the error.
 
 **How I got past it:**
+I copied the URL from the terminal and pasted it in my browser (Safari) directly. This worked because Fortis was running behind the error window.
 
 **How I proved the cause:**
+On 23 December, I started Fortis twice, each time with an empty data folder. The first time, I made it download the model again and there was an error in starting Fortis. The second time, the model was already saved and there was a URL to open Fortis. The only difference was the search model, so the download is what caused the error.
 
 **Evidence:**
 
 ![Fortis startup error](evidence/02-startup-error.png)
+
+![Fails while downloading the model, runs once it is saved](evidence/02-download-test.png)
+
+[Second setup log, 19 December](evidence/02-second-setup-log-19-dec.txt) (the error is on line 76, while the download is at 0%; colour codes and repeated progress lines removed)
 
 **Proper fix:** to do

@@ -1,0 +1,108 @@
+Script started on Sat Dec 19 06:00:10 2026
+%
+iwuchukwukaeustace@Iwus-MacBook-Pro Fortis %
+%
+iwuchukwukaeustace@Iwus-MacBook-Pro Fortis %
+cd ~/Documents/Fortis
+%
+iwuchukwukaeustace@Iwus-MacBook-Pro Fortis %
+.venv/bin/hf download unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-Q4_K_M.gguf --local-dir "$HOME/.local/share/Fortis/models"
+Hint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Qwen3.5-4B-Q4_K_M.gguf: reconstructing file:   0%|                 |  0.00B / 2.74GB
+Qwen3.5-4B-Q4_K_M.gguf: reconstructing file: 100%|█████████████████| 2.74GB / 2.74GB, 79.3MB/s
+✓ Downloaded
+  path: /Users/iwuchukwukaeustace/.local/share/Fortis/models/Qwen3.5-4B-Q4_K_M.gguf
+%
+iwuchukwukaeustace@Iwus-MacBook-Pro Fortis %
+ls -lh ~/.local/share/Fortis/models/
+total 5353408
+-rw-r--r--@ 1 iwuchukwukaeustace  staff   2.6G Dec 19 06:09 Qwen3.5-4B-Q4_K_M.gguf
+-rw-r--r--@ 1 iwuchukwukaeustace  staff   118B Dec 19 05:42 active_model.json
+%
+iwuchukwukaeustace@Iwus-MacBook-Pro Fortis %
+bash setup.sh
+  Fortis - Cybersecurity Advisor : setup
+  ----------------------------------------
+  [ok] Python 3.14.7
+  [ok] Virtual environment ready
+  [ok] Dependencies present
+  [ok] AI engine present
+  [..] Running offline sanity tests...
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+          [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+    @app.on_event("startup")
+.venv/lib/python3.14/site-packages/fastapi/applications.py:5037
+  /Users/iwuchukwukaeustace/Documents/Fortis/.venv/lib/python3.14/site-packages/fastapi/applications.py:5037: DeprecationWarning:
+          on_event is deprecated, use lifespan dependencies instead.
+          Read more about it in the
+          [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+239 passed, 8 warnings in 3.97s
+  [ok] Self-tests passed
+  Setup complete. Starting Fortis...
+  (First chat message downloads the AI model - about 3.4 GB, one time.)
+INFO:core.main:Initializing client/engagement database
+INFO:core.main:Seeding framework reference corpus: ['NIST_CSF', 'OWASP_TOP10', 'CIS_CONTROLS', 'MITRE_ATTACK', 'CIS_BENCHMARKS', 'ISO_27001', 'PCI_DSS', 'SOC_2', 'GDPR', 'HIPAA', 'NIST_800-53', 'CWE_TOP25']
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5 "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/modules.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+modules.json:   0%|                                                   | 0.00/349 [00:00<?, ?B/s]
+modules.json: 100%|████████████████████████████████████████████| 349/349 [00:00<00:00, 1.37MB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config_sentence_transformers.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Fconfig_sentence_transformers.json=&etag=%22dcb0c0d97d09b930d13600b1a773ddb27e441aab%22 "HTTP/1.1 200 OK"
+config_sentence_transformers.json:   0%|                              | 0.00/124 [00:00<?, ?B/s]
+config_sentence_transformers.json: 100%|████████████████████████| 124/124 [00:00<00:00, 356kB/s]
+INFO:sentence_transformers.base.model:Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2FREADME.md=&etag=%228b8567d75ffa619486d9590cb0eb76d66ad46c49%22 "HTTP/1.1 200 OK"
+README.md:   0%|                                                    | 0.00/94.8k [00:00<?, ?B/s]
+README.md: 100%|███████████████████████████████████████████| 94.8k/94.8k [00:00<00:00, 40.3MB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/sentence_bert_config.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Fsentence_bert_config.json=&etag=%22ea85692bff64b0d1917833c31ddbca8ab10f5455%22 "HTTP/1.1 200 OK"
+sentence_bert_config.json:   0%|                                     | 0.00/52.0 [00:00<?, ?B/s]
+sentence_bert_config.json: 100%|█████████████████████████████| 52.0/52.0 [00:00<00:00, 96.8kB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/adapter_config.json "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Fconfig.json=&etag=%223992bf890728a92476c700e6e657fd696eb94160%22 "HTTP/1.1 200 OK"
+config.json:   0%|                                                    | 0.00/743 [00:00<?, ?B/s]
+config.json: 100%|█████████████████████████████████████████████| 743/743 [00:00<00:00, 2.05MB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/model.safetensors "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/xet-read-token/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a "HTTP/1.1 200 OK"
+model.safetensors: reconstructing file:   0%|                      |  0.00B /  133MB
+Fortis server failed to start at http://127.0.0.1:8757: <urlopen error [Errno 61] Connection refused>
+model.safetensors: reconstructing file: 100%|██████████████████████|  133MB /  133MB, 11.6MB/s
+Loading weights:   0%|                                                  | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|█████████████████████████████████████| 199/199 [00:00<00:00, 22091.06it/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/processor_config.json "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/preprocessor_config.json "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Ftokenizer_config.json=&etag=%2237fca74771bc76a8e01178ce3a6055a0995f8093%22 "HTTP/1.1 200 OK"
+tokenizer_config.json:   0%|                                          | 0.00/366 [00:00<?, ?B/s]
+tokenizer_config.json: 100%|████████████████████████████████████| 366/366 [00:00<00:00, 384kB/s]
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/vocab.txt "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/vocab.txt?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Fvocab.txt=&etag=%22fb140275c155a9c7c5a3b3e0e77a9e839594a938%22 "HTTP/1.1 200 OK"
+vocab.txt:   0%|                                                     | 0.00/232k [00:00<?, ?B/s]
+vocab.txt: 100%|█████████████████████████████████████████████| 232k/232k [00:00<00:00, 6.24MB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Ftokenizer.json=&etag=%22688882a79f44442ddc1f60d70334a7ff5df0fb47%22 "HTTP/1.1 200 OK"
+tokenizer.json:   0%|                                                | 0.00/711k [00:00<?, ?B/s]
+tokenizer.json: 100%|████████████████████████████████████████| 711k/711k [00:00<00:00, 23.3MB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/added_tokens.json "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/special_tokens_map.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2Fspecial_tokens_map.json=&etag=%22a8b3208c2884c4efb86e49300fdd3dc877220cdf%22 "HTTP/1.1 200 OK"
+special_tokens_map.json:   0%|                                        | 0.00/125 [00:00<?, ?B/s]
+special_tokens_map.json: 100%|██████████████████████████████████| 125/125 [00:00<00:00, 280kB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/chat_template.jinja "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/resolve-cache/models/BAAI/bge-small-en-v1.5/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling%2Fconfig.json?%2FBAAI%2Fbge-small-en-v1.5%2Fresolve%2F5c38ec7c405ec4b44b94cc5a9bb96e735b38267a%2F1_Pooling%2Fconfig.json=&etag=%221da070f0993788c8851a652170ff013aa54dd519%22 "HTTP/1.1 200 OK"
+config.json: 100%|██████████████████████████████████████████████| 190/190 [00:00<00:00, 683kB/s]
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+INFO:engine.llama_engine:Loading GGUF: Qwen3.5-4B-Q4_K_M.gguf (n_gpu_layers=0, n_ctx=8192, n_threads=10, n_batch=512)
+INFO:engine.llama_engine:Model ready in 9.2s (n_gpu_layers=0)
