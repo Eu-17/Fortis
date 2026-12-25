@@ -13,7 +13,7 @@ The 10 failed checks all involve making reports and Fortis refuses to make repor
 After I downloaded the Qwen3.5-4B model and ran the setup again in the VS Code terminal, all 239 checks passed. But when Fortis tried to start, it showed an error: "Fortis Server Failed to Start". I cover this in entry 2.
 
 **How I proved the cause:**
-When I added an empty file named like a model, the 10 failed checks passed. This shows that the cause was a missing model file. The last screenshot shows this.
+When I added an empty file named like a model, the 10 failed checks passed. This shows that the cause was a missing model file. The third screenshot shows this.
 
 **Evidence:**
 
@@ -27,7 +27,11 @@ When I added an empty file named like a model, the 10 failed checks passed. This
 
 ![All tests pass with an empty model file](evidence/01_fake_model.png)
 
-**Proper fix:** to do
+![Same command before and after the fix](evidence/01-fix-before-after.png)
+
+**Proper fix:**
+On 25th December, I changed the conftest.py file to make a temporary Fortis folder just for the tests and put an empty model file in it. I ran the same command before and after the change, and it went from 10 failed and 229 passed to all 239 passed. It also stops the tests from overwriting my saved model choice.
+I could have skipped the 10 tests when there's no model, but real report bugs would go unnoticed on every new computer. Fortis would still open but the reports could be broken and no one would know.
 
 ## 2. Fortis shows a startup error
 **Date:** 19 December 2026

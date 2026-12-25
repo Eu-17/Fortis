@@ -24,6 +24,13 @@ import os
 import tempfile
 
 _tmp = tempfile.mkdtemp(prefix="fortis-test-")
+# Give the tests their own Fortis folder, so they never touch the real one
+os.environ["FORTIS_DATA_DIR"] = _tmp
+os.environ["FORTIS_MODELS_DIR"] = os.path.join(_tmp, "models")
+os.makedirs(os.path.join(_tmp, "models"))
+
+# An empty model file, so the report tests run without a real model
+open(os.path.join(_tmp, "models", "test-model.gguf"), "w").close()
 
 os.environ["EMBEDDING_BACKEND"] = "hash-stub"
 os.environ["DB_PATH"] = os.path.join(_tmp, "engagements.sqlite3")
