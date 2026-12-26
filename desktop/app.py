@@ -179,7 +179,10 @@ def main() -> None:
 
     health_ok = False
     health_error = None
-    for _ in range(50):
+    print("Starting Fortis. The first start can take a few minutes, because it downloads a search model.")
+    # Keep waiting while the server is still starting. Stop if it crashes, or after 10 minutes.
+    deadline = time.time() + 600
+    while _server_thread.is_alive() and time.time() < deadline:
         try:
             urllib.request.urlopen(app_url + "/health", timeout=1)
             health_ok = True
