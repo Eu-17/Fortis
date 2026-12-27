@@ -5,6 +5,7 @@ browser when pywebview is not installed.
 """
 import argparse
 import atexit
+import html
 import os
 import sys
 import tempfile
@@ -101,13 +102,13 @@ def _show_startup_error(message: str) -> None:
 <style>
 body {{ font-family: system-ui, -apple-system, sans-serif; padding: 40px; background: #1a1a2e; color: #eee; }}
 h1 {{ color: #e74c3c; }}
-pre {{ background: #0f0f1a; padding: 15px; border-radius: 6px; overflow-x: auto; }}
+pre {{ background: #0f0f1a; padding: 15px; border-radius: 6px; white-space: pre-wrap; }}
 </style>
 </head>
 <body>
 <h1>Fortis Server Failed to Start</h1>
 <p>The local server could not be reached. Please check the console for details or re-run the setup.</p>
-<pre>{message}</pre>
+<pre>{html.escape(message)}</pre>
 </body>
 </html>"""
     try:

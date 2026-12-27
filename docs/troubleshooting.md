@@ -59,10 +59,29 @@ On 23 December, I started Fortis twice, each time with an empty data folder. The
 ![A first start works, a real failure still shows an error, and all 239 tests pass](evidence/02-fix-after.png)
 
 **Proper fix:**
-On  26th December, I changed desktop/app.py so that Fortis keeps waiting and prints the message "starting Fortis. The first start can take a few minutes, because it downloads a search model.", while the server comes up. It stops waiting if the serves crashes or 10 minutes pass. 
+On  26th December, I changed desktop/app.py so that Fortis keeps waiting and prints the message "starting Fortis. The first start can take a few minutes, because it downloads a search model.", while the server comes up. It stops waiting if the server crashes or 10 minutes pass. 
 
 I checked it three ways. A first start with the download worked, using the same command that failed on 23 December, 2026. With the download blocked, it still showed the error. All 239 tests passed. 
 
 I could have raised the limit, for example from 10 seconds to 60 seconds, but a slow download could take longer than that. If Fortis really couldn't start, you'd also wait the full 60 seconds to find out.
 
 One limitation is that the Fortis window only opens when everything is ready. Until then the message is only in the terminal.
+
+## 3. The error window hides the reason
+**Date:** 19 December 2026
+
+**What I saw:**
+On 19th December, 2026 Fortis start-up error window showed nothing at all after  "..last error".
+
+**Why it happened:**
+The window treated the reason as a code because it is built like a webpage. Web pages use "<>" to mark code so the error window treated the reason as code and therefore did not show it. This is the same type of mistake that causes cross-site scripting (XSS). Since the message comes from Fortis and not the user, the risk here is low.
+
+**Proper fix:**
+On 27 December, 2026, I used html.escape in desktop/app.py to display < and > as plain text. This made the reason visible, but the end of the text was cut off. I then enabled text wrapping so that longer reasons would appear in full on multiple lines. 
+I then tried to launch Fortis with the download blocked. The application failed to start and the window displayed the full error message, ending with "connection refused". I also ran the test again and all 239 passed. 
+
+**Evidence:**
+
+![Before: no reason after "Last error:"](evidence/02-startup-error.png)
+
+![After: the reason shows in full](evidence/03-error-window-after.png)
