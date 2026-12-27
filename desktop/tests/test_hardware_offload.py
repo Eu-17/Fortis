@@ -107,6 +107,7 @@ def test_auto_gpu_layers_no_cuda_is_zero(engine_state, monkeypatch, tmp_path):
     monkeypatch.setattr(settings, "n_gpu_layers", -1)
     monkeypatch.setattr(settings, "n_ctx", 8192)
     monkeypatch.setattr("engine.hardware.can_use_cuda", lambda: False)
+    monkeypatch.setattr("engine.hardware.can_use_metal", lambda: False)
     assert engine_state._auto_gpu_layers(str(model)) == 0
 
 
@@ -218,6 +219,7 @@ def test_load_sync_single_attempt_when_cpu_only(engine_state, fake_llama, monkey
     monkeypatch.setattr(settings, "n_gpu_layers", -1)
     monkeypatch.setattr(settings, "n_ctx", 8192)
     monkeypatch.setattr("engine.hardware.can_use_cuda", lambda: False)
+    monkeypatch.setattr("engine.hardware.can_use_metal", lambda: False)
     with pytest.raises(RuntimeError, match="out of memory"):
         engine_state._load_sync()
     assert [k["n_gpu_layers"] for k in constructed] == [0]
@@ -383,3 +385,22 @@ def test_model_status_endpoint_exposes_hardware_fields():
         assert key in data
     assert hw["offload"] in ("full", "partial", "cpu", "unknown")
     assert hw["backend_wheel"] in ("cuda", "cpu", "none")
+
+# ---- Macs with an Apple chip ------------------------------------------------
+
+def test_ram_gb_reads_a_macs_memory(monkeypatch):
+    # Pretend to be a Mac with 16 GB: 1,048,576 blocks of 16,384 bytes
+    from engine import hardware
+    pretend = {"SC_PHYS_PAGES": 1048576, "SC_PAGE_SIZE": 16384}
+    monkeypatch.setattr(hardware.platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(hardware.os, "sysconf", pretend.get, raising=False)
+    assert hardware._ram_gb() == 16.0
+
+
+def test_auto_gpu_layers_uses_a_macs_gpu(engine_state, monkeypatch):
+    # Pretend to be a Mac without an NVIDIA card
+    monkeypatch.setattr(settings, "n_gpu_layers", -1)
+    monkeypatch.setattr("engine.hardware.can_use_cuda", lambda: False)
+    monkeypatch.setattr("engine.hardware.can_use_metal", lambda: True)
+    monkeypatch.setattr("engine.hardware._ram_gb", lambda: 16.0)
+    assert engine_state._auto_gpu_layers() == 999

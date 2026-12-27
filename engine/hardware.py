@@ -37,6 +37,10 @@ def can_use_cuda() -> bool:
     setup script (which verified the CUDA wheel imported)."""
     return _vram_gb() > 0.0 and cuda_marker_exists()
 
+def can_use_metal() -> bool:
+    """True on a Mac with an Apple chip, which has a GPU built in."""
+    return platform.system() == "Darwin" and platform.machine() == "arm64"
+
 
 def free_vram_gb() -> float:
     """Free (not total) VRAM on GPU 0, used to size partial layer offload.
@@ -100,6 +104,9 @@ def _ram_gb() -> float:
             stat.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
             ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat))
             return stat.ullTotalPhys / (1024 ** 3)
+        elif platform.system() == "Darwin":
+            # Macs don't have /proc/meminfo, so ask the system directly
+            return os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / (1024 ** 3)
         else:
             with open("/proc/meminfo") as f:
                 for line in f:

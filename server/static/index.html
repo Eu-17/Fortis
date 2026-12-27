@@ -883,7 +883,7 @@ function renderHardwareStatusLine(hwd) {
   const parts = [];
   const offload = hwd && hwd.offload;
   if (offload === 'full') {
-    parts.push('GPU: all layers offloaded (CUDA)');
+    parts.push(hwd.has_nvidia ? 'GPU: all layers offloaded (CUDA)' : 'GPU: all layers offloaded (Apple Metal)');
   } else if (offload === 'partial') {
     const n = Number(hwd.offload_layers !== undefined ? hwd.offload_layers : hwd.layers_offloaded);
     parts.push('GPU: partial offload' + (Number.isFinite(n) && n > 0 ? ' (' + n + ' of layers)' : ''));

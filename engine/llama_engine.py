@@ -128,20 +128,21 @@ def _auto_gpu_layers(path: Optional[str] = None) -> int:
     max(1, int(999 * free_vram / (model_gb + kv_gb))) clamped to 95% is used
     (llama.cpp scales its numeric layer parameter against the true layer
     count, so a fraction of 999 offloads roughly that fraction of layers).
-    Without CUDA this is always 0.
+    Without CUDA or an Apple chip this is always 0.
     """
     try:
         if settings.n_gpu_layers >= 0:
             return settings.n_gpu_layers
-        from engine.hardware import can_use_cuda, free_vram_gb
-        if not can_use_cuda():
+        from engine.hardware import can_use_cuda, can_use_metal, free_vram_gb, _ram_gb
+        if not (can_use_cuda() or can_use_metal()):
             return 0
         if path is None:
             path = current_model_path()
         model_gb = _model_size_gb(path)
         kv_gb = (settings.n_ctx / 8192.0) * model_gb * 0.35
         need_gb = model_gb + kv_gb
-        free_gb = free_vram_gb()
+        # A Mac's GPU shares the main memory, so leave a third of it for everything else
+        free_gb = free_vram_gb() if can_use_cuda() else _ram_gb() * 2/3
         if free_gb >= need_gb + 0.5:
             return 999
         fraction = max(0.0, min(0.95, free_gb / need_gb if need_gb > 0 else 0.0))
