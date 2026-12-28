@@ -85,3 +85,31 @@ I then tried to launch Fortis with the download blocked. The application failed 
 ![Before: no reason after "Last error:"](evidence/02-startup-error.png)
 
 ![After: the reason shows in full](evidence/03-error-window-after.png)
+
+## 4. Fortis doesn't recognise a Mac's memory or GPU
+**Date:** 27 December 2026
+
+**What I saw:**
+My Mac has 16 GB of memory, but Fortis incorrectly reported 8 GB. It also displayed zero GPU layers, suggesting that the AI models were running entirely on the CPU, which may have reduced performance. I repeated the test three times, and Fortis took an average of 17.5 seconds to read a page and provide a response.
+
+**Why it happened:**
+Fortis determines the computer’s memory size by reading the /proc/meminfo file. However, this file is specific to Linux and does not exist on macOS. When Fortis could not locate the file, it used its default fallback value of 8 GB.
+
+For GPU detection, Fortis only checked for NVIDIA graphics cards. Since my Mac has a GPU built into its Apple chip, Fortis failed to detect it and ran all processing tasks on the CPU.
+
+**Proper fix:**
+On 27 December, I changed engine/hardware.py so that on a Mac, Fortis asks macOS how much RAM it has instead of reading the Linux file. It now shows the correct size, which is 16 GB.
+
+I also made Fortis detect Apple silicon. When an Apple chip is detected, Fortis loads the entire model onto the GPU, provided it fits within two-thirds of the mac's total memory. I chose this limit to leave the remaining third for macOS and other running applications, as the CPU and GPU share the same memory.
+
+To verify both fixes, I ran the same command before and after making the changes, timing three responses each time. The average response time dropped from 17.5 seconds to 6.9 seconds, making Fortis approximately 2.5 times as fast. I also added two new tests, bringing the total to 241, all of which passed.
+
+An alternative solution was to set FORTIS_N_GPU_LAYERS=999 in the .env file. Although this would have made Fortis use the GPU on my MAC, other Mac users would still need to be aware of the setting and configure it manually.
+
+One limitation of this evaluation is that I only tested the 4B model on my Mac, which has an M5 chip and 16 GB of memory. I have yet to test larger models or assess performance on Macs with less memory.
+
+**Evidence:**
+
+![Before: 8 GB, no GPU, about 17.5 seconds](evidence/04-mac-before.png)
+
+![After: 16 GB, GPU in use, about 7 seconds](evidence/04-mac-after.png)
