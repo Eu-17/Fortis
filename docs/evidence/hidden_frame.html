@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Shows how another website can hide Fortis in a frame. Claude wrote this page on 30 December 2026. -->
+<meta charset="utf-8">
+<title>Another website</title>
+<style>
+  body { font: 18px system-ui; margin: 20px }
+  iframe { position: absolute; top: 130px; left: 20px; width: 1000px; height: 560px; border: 0; opacity: 0 }
+  #prize { position: absolute; top: 642px; left: 32px; width: 255px; height: 36px; font-size: 16px }
+  #show:checked ~ iframe { opacity: 0.6 }
+</style>
+<h1>This page is another website</h1>
+<input type="checkbox" id="show"> <label for="show">Show what is hidden</label>
+<button id="prize">Claim your prize</button>
+<iframe src="http://127.0.0.1:8757/ui/"></iframe>
