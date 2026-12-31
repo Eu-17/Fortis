@@ -98,6 +98,11 @@ EMBEDDING_BACKEND=hash-stub "$VPY" -m pytest desktop/tests/ -q --no-header | tai
     exit 1
 }
 echo "  [ok] Self-tests passed"
+# GitHub uses --no-start to test the setup without opening Fortis
+if [ "${1:-}" = "--no-start" ]; then
+    echo "  Setup complete."
+    exit 0
+fi
 
 echo ""
 echo "  Setup complete. Starting Fortis..."
