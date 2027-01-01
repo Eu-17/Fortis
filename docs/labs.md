@@ -20,6 +20,6 @@ Fortis called the 2021 list current, although OWASP had already released the 202
 Across the five screenshots, Fortis used 14 different Common Weakness Enumeration (CWE) codes in 16 examples. Only two examples matched both the weakness and its OWASP 2021 category in MITRE's list. These were SQL injection and command injection.
 
 **How I checked:**
-I checked all 14 CWE codes on https://cwe.mitre.org/index.html, and the OWASP headings on https://owasp.org/Top10/2021/. I did not check the CIS or NIST IDs.
+I used Qwen 3.5 9B to list the IDs. I checked all 14 CWE codes on https://cwe.mitre.org/index.html, and the OWASP headings on https://owasp.org/Top10/2021/ and comapred it to Fortis output. I did not check the CIS or NIST IDs.
 
 **Screenshots:** `evidence/lab1-1.png` to `evidence/lab1-5.png`
